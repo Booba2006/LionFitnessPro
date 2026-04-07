@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lion Fitness Pro | პრემიუმ დარბაზი</title>
+    <meta name="description" content="Lion Fitness Pro - შენი პრემიუმ ფიტნეს დარბაზი თბილისში.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #fca311;
+            --primary-hover: #e59400;
+            --bg-color: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fixed Background Layouts */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* 3D Animated Background Grid */
+        .bg-grid {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: gridMove 20s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px) translateZ(-200px); }
+        }
+
+        .orb {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.1; }
+            100% { opacity: 0.25; }
+        }
+
+        /* Sections */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .features-section {
+            position: relative;
+            z-index: 10;
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0.8) 80%, transparent);
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(50px);
+            text-shadow: 0 10px 30px rgba(252, 163, 17, 0.2);
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* General Card Styles */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .feature-card {
+            width: 320px;
+            padding: 50px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            transform: translateZ(40px);
+            transform-style: preserve-3d;
+        }
+
+        .logo-container {
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+            transform: translateZ(60px);
+        }
+
+        .logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 0 25px rgba(252, 163, 17, 0.4);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 35px rgba(252, 163, 17, 0.6);
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(50px);
+        }
+
+        .subtitle {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transform: translateZ(40px);
+        }
+
+        .info-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            transform: translateZ(30px);
+            transition: color 0.3s ease;
+        }
+
+        .info-group i {
+            color: var(--primary-color);
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .info-group a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-group a:hover, .info-group:hover {
+            color: #fff;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 35px;
+            transform: translateZ(50px);
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .social-btn:hover::before {
+            transform: translateY(0);
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(252, 163, 17, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Feature Card Specifics */
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transform: translateZ(60px);
+            filter: drop-shadow(0 0 15px rgba(252, 163, 17, 0.5));
+        }
+        
+        .feature-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            transform: translateZ(40px);
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            transform: translateZ(30px);
+            line-height: 1.6;
+        }
+
+        /* 3D CTA Tour Section */
+        .tour-section {
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tour-button {
+            display: inline-block;
+            padding: 15px 40px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #000;
+            background: var(--primary-color);
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(252, 163, 17, 0.4);
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .tour-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(252, 163, 17, 0.6);
+            color: #000;
+        }
+
+        @media (max-width: 600px) {
+            .hero { padding: 15px; }
+            .hero-card { padding: 30px 20px; border-radius: 20px; }
+            .logo-container { margin-bottom: 20px; }
+            .logo { width: 110px; height: 110px; }
+            h1 { font-size: 1.7rem; letter-spacing: 1px; }
+            .section-title { font-size: 2rem; }
+            .subtitle { font-size: 0.9rem; margin-bottom: 25px; }
+            .info-group { font-size: 0.95rem; margin-bottom: 12px; }
+            .social-links { gap: 15px; margin-top: 25px; }
+            .social-btn { width: 45px; height: 45px; font-size: 1.3rem; }
+            .feature-card { width: 100%; padding: 30px 20px; }
+        }
+
+        @media (max-width: 360px) {
+            h1 { font-size: 1.4rem; }
+            .logo { width: 90px; height: 90px; }
+            .info-group { font-size: 0.85rem; }
+            .social-btn { width: 40px; height: 40px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D ThreeJS Canvas Background -->
+    <div id="canvas-container"></div>
+    
+    <!-- CSS 3D Backing -->
+    <div class="bg-grid"></div>
+    <div class="orb"></div>
+
+    <!-- MAIN HERO SECTION -->
+    <section class="hero">
+        <div class="card hero-card" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+            <div class="card-inner">
+                <div class="logo-container">
+                    <img src="images/lion.jpg" alt="Lion Fitness Pro Logo" class="logo">
+                </div>
+                
+                <h1>Lion Fitness Pro</h1>
+                <div class="subtitle">პრემიუმ დარბაზი</div>
+
+                <div class="info-group">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>ყოველდღე 05:30 - 02:00</span>
+                </div>
+
+                <div class="info-group">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <a href="https://maps.app.goo.gl/v9WsnSMiDXssqEis8?g_st=ic" target="_blank" rel="noopener noreferrer">A. Beliashvili 43</a>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/lionfitnesspro.ge" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@lionfitnesspro?_t=8ju7D83aBjW&_r=1" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://maps.app.goo.gl/v9WsnSMiDXssqEis8?g_st=ic" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW EXPANDED 3D FEATURES SECTION -->
+    <section class="features-section">
+        <h2 class="section-title" data-tilt data-tilt-max="5" data-tilt-scale="1.05">უმაღლესი დონის გამოცდილება</h2>
+        <div class="features-grid">
+            <div class="card feature-card" data-tilt data-tilt-max="20" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.15">
+                <div class="card-inner">
+                    <i class="fa-solid fa-dumbbell feature-icon"></i>
+                    <h3 class="feature-title">პრემიუმ აღჭურვილობა</h3>
+                    <p class="feature-desc">ივარჯიშეთ საუკეთესო და უახლესი ტრენაჟორებით, რათა მიაღწიოთ მაქსიმალურ შედეგებს უსაფრთხოდ.</p>
+                </div>
+            </div>
+            
+            <div class="card feature-card" data-tilt data-tilt-max="20" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.15">
+                <div class="card-inner">
+                    <i class="fa-solid fa-fire-flame-curved feature-icon"></i>
+                    <h3 class="feature-title">ინტენსივობა და ძალა</h3>
+                    <p class="feature-desc">გააღვიძეთ თქვენში ლომი — გარემო, რომელიც შექმნილია მაღალი ენერგიის ვარჯიშისა და ღრმა კონცენტრაციისთვის.</p>
+                </div>
+            </div>
+
+            <div class="card feature-card" data-tilt data-tilt-max="20" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.15">
+                <div class="card-inner">
+                    <i class="fa-solid fa-user-shield feature-icon"></i>
+                    <h3 class="feature-title">პროფესიონალი ტრენერები</h3>
+                    <p class="feature-desc">ჩვენი ტრენერები შეგიდგენენ ინდივიდუალურ გეგმას და გელოდებიან თითოეულ ნაბიჯზე თქვენი მიზნების მისაღწევად.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION SECTION -->
+    <section class="tour-section">
+        <h2 class="section-title" data-tilt data-tilt-max="5">გახდი ჩვენი წევრი</h2>
+        <a href="https://maps.app.goo.gl/v9WsnSMiDXssqEis8?g_st=ic" target="_blank" rel="noopener noreferrer" class="tour-button" data-tilt data-tilt-max="10" data-tilt-scale="1.1">
+            <i class="fa-solid fa-location-arrow"></i> გვესტუმრეთ დღესვე
+        </a>
+    </section>
+
+    <!-- Vanilla Tilt JS for 3D card effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    
+    <!-- Three.js for true 3D background Objects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        // Init vanilla tilt on all 3D capable elements
+        VanillaTilt.init(document.querySelectorAll(".card, .section-title, .tour-button"), {
+            speed: 400
+        });
+
+        // --------------------------------------------------------
+        // THREE.JS 3D BACKGROUND SCENE
+        // --------------------------------------------------------
+        const canvasContainer = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        canvasContainer.appendChild(renderer.domElement);
+
+        // Lighting to make the shapes look premium and metallic
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
+        scene.add(ambientLight);
+        
+        const pointLight = new THREE.PointLight(0xfca311, 1.5, 100);
+        pointLight.position.set(0, 0, 10);
+        scene.add(pointLight);
+
+        // Array to hold floating 3D objects
+        const floatingObjects = [];
+
+        // Dark grey metal with gold emissive glowing tone
+        const material = new THREE.MeshStandardMaterial({ 
+            color: 0x111111,
+            emissive: 0xfca311,
+            emissiveIntensity: 0.15,
+            roughness: 0.2,
+            metalness: 0.8,
+            wireframe: false
+        });
+
+        // Futuristic gold wireframe
+        const wireframeMaterial = new THREE.MeshBasicMaterial({
+            color: 0xfca311,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.15
+        });
+
+        // Function to create a 3D Dumbbell group
+        function createDumbbell(mat) {
+            const group = new THREE.Group();
+
+            // Handle
+            const handleGeom = new THREE.CylinderGeometry(0.12, 0.12, 1.2, 16);
+            const handle = new THREE.Mesh(handleGeom, mat);
+            handle.rotation.z = Math.PI / 2;
+            group.add(handle);
+
+            // Left Outer Weight
+            const weightGeom = new THREE.CylinderGeometry(0.5, 0.5, 0.25, 32);
+            const leftWeight = new THREE.Mesh(weightGeom, mat);
+            leftWeight.rotation.z = Math.PI / 2;
+            leftWeight.position.x = -0.6;
+            group.add(leftWeight);
+
+            // Right Outer Weight
+            const rightWeight = new THREE.Mesh(weightGeom, mat);
+            rightWeight.rotation.z = Math.PI / 2;
+            rightWeight.position.x = 0.6;
+            group.add(rightWeight);
+
+            // Left Inner Weight
+            const innerWeightGeom = new THREE.CylinderGeometry(0.35, 0.35, 0.2, 32);
+            const inLeft = new THREE.Mesh(innerWeightGeom, mat);
+            inLeft.rotation.z = Math.PI / 2;
+            inLeft.position.x = -0.35;
+            group.add(inLeft);
+
+            // Right Inner Weight
+            const inRight = new THREE.Mesh(innerWeightGeom, mat);
+            inRight.rotation.z = Math.PI / 2;
+            inRight.position.x = 0.35;
+            group.add(inRight);
+
+            return group;
+        }
+
+        // Add geometric representations of Dumbbells
+        for(let i = 0; i < 15; i++) {
+            
+            const useWireframe = Math.random() > 0.6;
+            const mesh = createDumbbell(useWireframe ? wireframeMaterial : material);
+            
+            // Random scaling for variability
+            const s = Math.random() * 0.8 + 0.5;
+            mesh.scale.set(s, s, s);
+            
+            // Scatter objects in 3D space safely behind UI
+            mesh.position.x = (Math.random() - 0.5) * 40;
+            mesh.position.y = (Math.random() - 0.5) * 40;
+            mesh.position.z = (Math.random() - 0.5) * 20 - 15; 
+            
+            mesh.userData = {
+                rx: (Math.random() - 0.5) * 0.03,
+                ry: (Math.random() - 0.5) * 0.03,
+                rz: (Math.random() - 0.5) * 0.03,
+                floatYBase: mesh.position.y,
+                timeOffset: Math.random() * Math.PI * 2
+            };
+
+            scene.add(mesh);
+            floatingObjects.push(mesh);
+        }
+
+        camera.position.z = 5;
+
+        // Animation Loop
+        let clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            floatingObjects.forEach((obj) => {
+                // Continuous 3D rotation
+                obj.rotation.x += obj.userData.rx;
+                obj.rotation.y += obj.userData.ry;
+                obj.rotation.z += obj.userData.rz;
+                
+                // Float up and down gently (sine wave)
+                obj.position.y = obj.userData.floatYBase + Math.sin(time * 2 + obj.userData.timeOffset) * 1.5;
+            });
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Subtly shift 3D camera angle based on mouse movement (Parallax)
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            const mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            
+            camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+            camera.position.y += (mouseY * 2 - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+        });
+
+        // Handle Window Resize dynamically
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
