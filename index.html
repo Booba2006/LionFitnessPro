@@ -348,6 +348,8 @@
             .social-links { gap: 15px; margin-top: 25px; }
             .social-btn { width: 45px; height: 45px; font-size: 1.3rem; }
             .feature-card { width: 100%; padding: 30px 20px; }
+            .price-card { margin-bottom: 20px; }
+            .price-card.featured { transform: scale(1); }
         }
 
         @media (max-width: 360px) {
@@ -430,6 +432,111 @@
                     <p class="feature-desc">ჩვენი ტრენერები შეგიდგენენ ინდივიდუალურ გეგმას და გელოდებიან თითოეულ ნაბიჯზე თქვენი მიზნების მისაღწევად.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing-section">
+        <h2 class="section-title" data-tilt data-tilt-max="5">აბონიმენტები</h2>
+        <div class="pricing-grid">
+            <!-- Standard Plans -->
+            <div class="card price-card" data-tilt data-tilt-max="10" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                <div class="card-inner">
+                    <div class="price-header">
+                        <h3 class="price-category">სტანდარტული</h3>
+                    </div>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">ულიმიტო</span>
+                                <span class="price-sub">24/7 წვდომა</span>
+                            </div>
+                            <span class="price-value">120 ₾</span>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">დილის აბონემენტი</span>
+                                <span class="price-sub">05:30 - 15:00</span>
+                            </div>
+                            <span class="price-value">70 ₾</span>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">ერთჯერადი</span>
+                                <span class="price-sub">სტუმრის ვიზიტი</span>
+                            </div>
+                            <span class="price-value">20 ₾</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Rates -->
+            <div class="card price-card featured" data-tilt data-tilt-max="10" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                <div class="card-inner">
+                    <div class="price-header">
+                        <h3 class="price-category">სპეციალური</h3>
+                    </div>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">სტუდენტური ულიმიტო</span>
+                                <div class="student-note">საჭიროა ცნობა, სტუდ. ბარათი და პ/მ</div>
+                            </div>
+                            <span class="price-value">80 ₾</span>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">ოჯახური (2 წევრი)</span>
+                                <span class="price-sub">ულიმიტო პაკეტი</span>
+                            </div>
+                            <span class="price-value">180 ₾</span>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">ოჯახური (3 წევრი)</span>
+                                <span class="price-sub">ულიმიტო პაკეტი</span>
+                            </div>
+                            <span class="price-value">240 ₾</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Packages -->
+            <div class="card price-card" data-tilt data-tilt-max="10" data-tilt-glare="true" data-tilt-max-glare="0.1">
+                <div class="card-inner">
+                    <div class="price-header">
+                        <h3 class="price-category">პაკეტები</h3>
+                    </div>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">3 თვიანი ულიმიტო</span>
+                                <span class="price-sub">დაზოგეთ თანხა</span>
+                            </div>
+                            <span class="price-value">300 ₾</span>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">6 თვიანი ულიმიტო</span>
+                                <span class="price-sub">საუკეთესო არჩევანი</span>
+                            </div>
+                            <span class="price-value">500 ₾</span>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-info">
+                                <span class="price-name">12 თვიანი ულიმიტო</span>
+                                <span class="price-sub">მაქსიმალური სარგებელი</span>
+                            </div>
+                            <span class="price-value">900 ₾</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="price-footer" data-tilt data-tilt-max="5">
+            <p><i class="fa-solid fa-id-card"></i> დამშვები ბარათის ღირებულება - 10 ლარი</p>
         </div>
     </section>
 
